@@ -1,7 +1,7 @@
 # AGENTS.md — ludianefigueiredo.com.br
 
-Site de página única da psicóloga **Ludiane Figueiredo** (CRP 05/56264): atendimento online para
-pré-adolescentes e adolescentes. Montado em 12/11/2026 a partir da prévia "Marca" aprovada pelo CEO
+Site de página única da psicóloga **Ludiane Figueiredo** (CRP 05/56264): atendimento presencial e online
+para pré-adolescentes e adolescentes. Montado em 12/11/2026 a partir da prévia "Marca" aprovada pelo CEO
 (`comunicacao/editor-de-video/apresentacoes/ludiane-figueiredo-home/`) e da identidade do cartão de visita.
 
 **Estado: no ar desde 13/11/2026** (GitHub Pages, ludianefigueiredo.com.br). Todo push na `main` publica.
@@ -62,6 +62,7 @@ O `main.tsx` **hidrata** esse HTML (`hydrateRoot`); no `npm run dev` a raiz est�
 - **`lastmod`** do sitemap vem de `atualizadaEm` (a da home é `HOME.atualizadaEm` em `paginas.ts` — **atualize ao mexer na home**).
 - **404:** `dist/404.html` tem `noindex` e é gerado pelo build. O workflow **não** o sobrescreve (a cópia `index.html → 404.html` saiu).
 - **Sem JavaScript:** `Revela` nasce com opacidade 0; um `<noscript><style>` em `index.html` revela tudo (`[data-revela]`).
+  **Exceção de propósito: o `#inicio` não usa `Revela`** — o topo aparece pronto. Reintroduzir a animação ali devolve o H1 aos ~4 s no celular e piora a nota da página de destino do Ads.
 - **`fetchpriority` em minúsculas** na foto do herói: o React 18 descarta `fetchPriority`.
 - **Search Console:** `public/google105ec52e2c3d93b0.html` verifica o domínio. **Não remover nunca.**
 
@@ -83,7 +84,10 @@ mestre e rode o script. `scripts/fonte/` é cache e não entra no git.
 - **Medição reserva, independente do Google:** o link de WhatsApp (`whatsappLink(ref)` em `conteudo.ts`) leva um código neutro na mensagem pronta.
 - **Origem de campanha (`?o=`):** quem chega por anúncio traz `?o=G1` no endereço (só letras e números, até 6). O
   `BotaoWhatsApp` lê isso **no navegador, depois de montar** (o HTML pré-renderizado sai sem origem, para a hidratação não
-  divergir) e põe `A0-G1` na mensagem. Nada é gravado nem enviado a terceiro. **Os códigos das campanhas moram em
+  divergir) e põe `A0-G1` na mensagem. Se o clique chega **antes** de o React hidratar, o ouvinte do `<head>` (ver abaixo)
+  acrescenta a origem ao `ref` do link no próprio clique (`A0` vira `A0-G1`; origem inválida é ignorada). Nada é gravado nem enviado a terceiro.
+- **Foto do hero primeiro no celular, 440 px, sem reduzir:** decisão do CEO em 17/11/2026, que sabe que o botão de WhatsApp fica
+  abaixo da primeira dobra (≈921 px em 375×667) e aceitou o custo. Não "otimizar" encolhendo a foto nem trocando a ordem sem ele. **Os códigos das campanhas moram em
   `marketing/gestor-de-trafego-google/campanhas/`**; o código nunca nomeia tema, sintoma nem condição.
 - **JSON-LD por rota:** o texto leva também um `Article` (autoria da `Person`, `datePublished`/`dateModified` = `atualizadaEm`)
   e `og:type=article`. Mexeu no texto? Atualize `atualizadaEm` no `.md` **e** em `paginas.ts` (o build falha se divergirem).
@@ -95,8 +99,12 @@ mestre e rode o script. `scripts/fonte/` é cache e não entra no git.
   **demais rotas** (`/para-os-pais/*`, `/privacidade/`) = `gtag.js` pelo id do GA4 + `config` do GA4; **`404.html` não leva nada** (conferido por grep no `dist/`).
   O GA4 vai com `allow_google_signals:false`, `allow_ad_personalization_signals:false`, `anonymize_ip:true`; `ad_user_data` e `ad_personalization` negados;
   sem remarketing, listas nem User-ID (parecer do Jurídico, **não se afrouxa**). `analytics_storage` granted em todas; `ad_storage` granted só na home.
-  Eventos: o `BotaoWhatsApp` dispara `clique_whatsapp` no GA4 (`send_to` o `G-`, parâmetro `origem` = o código `?o=`, ou `direto`; **nada pessoal, nunca tema**)
-  em todas as rotas, e a conversão do Ads "Clique no WhatsApp" só na home (`registrarCliqueWhatsApp(origem)`), sem valor. Rodapé e
+  **Quem mede o clique é um ouvinte de documento no script do `<head>`** (`tag-google.ts`), e não o React: ele reconhece `a[data-wa]`,
+  lê `data-posicao` e dispara `clique_whatsapp` no GA4 (`send_to` o `G-`; `origem` = o código `?o=` ou `direto`; `posicao` = `topo`, `rodape`
+  [a seção Contato] ou `pagina_texto`; **nada pessoal, nunca tema**) em todas as rotas. **Todo link de WhatsApp novo precisa de `data-wa` e
+  `data-posicao`, ou não é contado.** A conversão do Ads "Clique no WhatsApp" só existe na home e é decidida **no build, pela rota** (`home`
+  em `tagGoogleHtml`), não pelo `pathname`; sem valor. O `gtag.js` baixa depois do `load` e da ociosidade (limite de 3 s) ou na primeira
+  rolagem, toque ou tecla, ou no próprio clique; quem sai antes disso não gera `page_view` (custo aceito pelo CEO). Rodapé e
   [/privacidade/](src/pages/Privacidade.tsx) dizem isso e **precisam continuar verdadeiros**: mudou o que se mede, mude o texto e `PRIVACIDADE.atualizadaEm` (e `HOME.atualizadaEm` se o rodapé mudou) em `paginas.ts`. (O GitHub Pages registra o IP de quem acessa.)
 - **Rotas além de home e "Para os pais":** `/privacidade/` (registro `PRIVACIDADE` em `paginas.ts`, rota em `App.tsx`, entrada em `rotasIndexaveis()` e, portanto, no sitemap). Código de WhatsApp `P0`.
 - **O dourado do cartão é `ouro` (#B99A62) e só decora.** Sobre o creme ele dá 2,3:1 e reprova;
@@ -119,22 +127,19 @@ nome completo, "psicóloga" e o CRP.**
 
 | Item | Situação |
 |---|---|
-| **Formação / bio** | a seção "Sobre mim" não cita formação: o nome exato do curso e da instituição ainda não foi informado. A prévia citava "TCC", que **não foi confirmado** e saiu |
+| **Formação / bio** | o "Sobre mim" cita "Pós-graduação em Psicologia Baseada em Evidências" (`conteudo.ts`); **a confirmação dela segue em aberto**. A prévia citava "TCC", que **não foi confirmado** e saiu |
 | **Localidade** | "Araruama, RJ" vem da estratégia do CEO (06/11/2026). Confirmar se é o endereço que ela quer divulgar |
 | **Textos** | redigidos a partir da prévia, ajustados para o público real (adolescentes, não adultos) e para as regras acima. Validar a voz com a Ludiane |
 | **Abordagem terapêutica** | em aberto (decisão dela); o site não nomeia nenhuma |
 
-## Deploy — GitHub Pages (padrão da casa), quando o CEO pedir
+## Deploy — GitHub Pages (padrão da casa), só quando o CEO pedir
 
 Igual ao `virtuetech.com.br`: **GitHub Actions → GitHub Pages**, definido em
-[.github/workflows/deploy.yml](.github/workflows/deploy.yml). Todo push na `main` publica.
-
-1. Criar o repositório remoto e apontar o `origin` (CEO/devops) — **ainda não existe**.
-2. Settings → Pages → *Build and deployment* = **GitHub Actions**.
-3. `public/CNAME` já contém `ludianefigueiredo.com.br` — **não apagar**.
-4. DNS na **Cloudflare**, com o proxy **desligado (DNS only)** no apex e no `www`: apex para os 4 IPs do Pages
-   (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`); `www` como CNAME para `<usuario>.github.io`. **É do `devops-infra`.**
-5. Depois do certificado emitido, ligar *Enforce HTTPS*.
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml). **Todo push na `main` publica; push é só do CEO.**
+O `origin` é `github.com/Jonathanmkt/ludianefigueiredo.com.br` e o site está no ar desde 13/11/2026. Já estão feitos (não refazer):
+Pages em *GitHub Actions*, `public/CNAME` com `ludianefigueiredo.com.br` (**não apagar**), DNS na Cloudflare em *DNS only* no apex e no `www`
+(apex para os 4 IPs do Pages `185.199.108.153`, `.109.153`, `.110.153`, `.111.153`; `www` CNAME para `<usuario>.github.io` — **é do `devops-infra`**).
+**Depois de publicar**, conferir no site no ar: a tag e o evento `clique_whatsapp`, e o link com `A0-G1` vindo de anúncio.
 
 ## Convenções
 
