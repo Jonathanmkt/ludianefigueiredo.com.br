@@ -34,7 +34,7 @@ export const CONTATO = {
   site: "ludianefigueiredo.com.br",
   localidade: "Araruama, RJ",
   endereco: "Edifício Delfim Carvalho, Avenida Brasil, 10, sala 514, Centro, Araruama, RJ",
-  horarioPresencial: "Terça a quinta, das 13h às 17h",
+  horarioPresencial: "Quinta e sexta, das 13h às 17h",
 } as const;
 
 /** O número de WhatsApp, só os dígitos, no formato do `wa.me`. */

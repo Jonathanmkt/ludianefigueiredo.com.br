@@ -4,7 +4,7 @@ descricao: "Como escolher um psicólogo para o seu filho adolescente: o que conf
 h1: "Psicólogo para adolescente em Araruama: como escolher, inclusive online"
 ref: A4
 grupo: Para começar
-atualizadaEm: "2026-11-13"
+atualizadaEm: "2026-11-17"
 publicada: true
 fontes:
   - instituicao: "CFP"
@@ -88,4 +88,4 @@ Segundo o NIMH (Estados Unidos), vale buscar ajuda quando as emoções ou o comp
 - Se tiver dúvida por onde começar, o pediatra pode orientar e encaminhar.
 - Anote suas perguntas antes da primeira conversa com o profissional.
 
-Atendo pré-adolescentes e adolescentes e suas famílias, presencialmente no Centro de Araruama (Edifício Delfim Carvalho, Avenida Brasil, 10, sala 514, de terça a quinta, das 13h às 17h) e online.
+Atendo pré-adolescentes e adolescentes e suas famílias, presencialmente no Centro de Araruama (Edifício Delfim Carvalho, Avenida Brasil, 10, sala 514, às quintas e sextas, das 13h às 17h) e online.

@@ -139,7 +139,7 @@ const grafo = (rota: Rota) => {
       },
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Tuesday", "Wednesday", "Thursday"],
+        dayOfWeek: ["Thursday", "Friday"],
         opens: "13:00",
         closes: "17:00",
       },

@@ -108,6 +108,8 @@ export const PAGINAS: readonly Pagina[] = [
     ...NASCE,
     slug: "psicologo-para-adolescente-em-araruama-como-escolher",
     ref: "A4",
+    // Horário presencial corrigido em 17/11/2026 (quinta e sexta, não terça a quinta).
+    atualizadaEm: "2026-11-17",
     grupo: "Para começar",
     // Só este texto cita a cidade no título e no slug.
     titulo: "Psicólogo para adolescente em Araruama",
