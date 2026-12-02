@@ -138,7 +138,7 @@ Igual ao `virtuetech.com.br`: **GitHub Actions → GitHub Pages**, definido em
 [.github/workflows/deploy.yml](.github/workflows/deploy.yml). **Todo push na `main` publica; push é só do CEO.**
 O `origin` é `github.com/Jonathanmkt/ludianefigueiredo.com.br` e o site está no ar desde 13/11/2026. Já estão feitos (não refazer):
 Pages em *GitHub Actions*, `public/CNAME` com `ludianefigueiredo.com.br` (**não apagar**), DNS na Cloudflare em *DNS only* no apex e no `www`
-(apex para os 4 IPs do Pages `185.199.108.153`, `.109.153`, `.110.153`, `.111.153`; `www` CNAME para `<usuario>.github.io` — **é do `devops-infra`**).
+(apex para os 4 IPs do Pages `185.199.108.153`, `.109.153`, `.110.153`, `.111.153`; `www` CNAME para `<usuario>.github.io` — **é da skill `infra`**).
 **Depois de publicar**, conferir no site no ar: a tag e o evento `clique_whatsapp`, e o link com `A0-G1` vindo de anúncio.
 
 ## Convenções
